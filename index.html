@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Redirecting to 5CHARR</title>
+
 <style>
 body {
   margin:0;
-  font-family:system-ui, sans-serif;
-  background:#111;
+  font-family:-apple-system, BlinkMacSystemFont, system-ui;
+  background:#0f0f0f;
   color:white;
   display:flex;
   justify-content:center;
@@ -16,29 +17,47 @@ body {
   height:100vh;
   text-align:center;
 }
+
+.container {
+  padding:20px;
+}
+
 h1 {
   color:#00ff88;
-  font-size:24px;
+  font-size:22px;
 }
+
 p {
-  margin-top:10px;
-  font-size:16px;
   color:#aaa;
+  margin-top:10px;
+  font-size:15px;
+}
+
+a {
+  color:#00ff88;
+  text-decoration:none;
+  font-weight:600;
 }
 </style>
 </head>
 <body>
 
-<div>
-  <h1>Redirecting to Discord server 5CHARR...</h1>
-  <p>If you are not redirected automatically, <a href="https://discord.gg/QV2KKAPZr7" target="_blank" style="color:#00ff88;">click here</a>.</p>
+<div class="container">
+  <h1>Redirecting to Discord server 5CHARR…</h1>
+  <p>If nothing happens, <a href="https://discord.gg/QV2KKAPZr7">tap here</a>.</p>
 </div>
 
 <script>
-// Redirect after 1 second
+const discordAppLink = "discord://discord.gg/QV2KKAPZr7";
+const discordWebLink = "https://discord.gg/QV2KKAPZr7";
+
+// Try to open Discord app
+window.location.href = discordAppLink;
+
+// If app doesn’t open, fall back to browser after delay
 setTimeout(() => {
-  window.location.href = "https://discord.gg/QV2KKAPZr7";
-}, 1000);
+  window.location.href = discordWebLink;
+}, 1500);
 </script>
 
 </body>
